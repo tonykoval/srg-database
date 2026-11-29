@@ -27,3 +27,10 @@ doi	kind	title	rows	counts	page	authors
 10.5281/zenodo.24056552	nonexistence	There is no strongly regular graph with parameters (300,117,60,36)	300_117_60_36		
 10.5281/zenodo.24480463	existence	Strongly regular graphs on 442 points from line pieces in two conference two-graphs	442_210_99_100		index.html#r442	D. Plummer and A. Kovaľ
 10.5281/zenodo.24449397	nonexistence	The Bannai–Munemasa–Venkov lattice method for strongly regular graphs: a uniform discriminant-form condition and new nonexistence results (version 1.2, 22 Nov 2026; new version of 10.5281/zenodo.23281359)			bmv.html
+10.5281/zenodo.24653415	structure	Prime-order automorphisms of strongly regular graphs: an isotypic eigenlattice discriminant obstruction	235_42_9_7;381_114_29_36;497_240_127_105;813_252_71_81;856_95_6_11;889_222_35_62;993_310_89_100;1081_486_177_252;1135_216_45_40;88_27_6_9		papers.html
+10.5281/zenodo.24653571	existence	A strongly regular graph with parameters (288,112,36,48), version 1.1	288_112_36_48	288_112_36_48:2	srg288_112.html
+10.5281/zenodo.24653649	existence	Strongly regular graphs on 160, 232, 261 and 280 vertices from fusions of orbitals of PΓL(2,8) and 2⁴:(S₃×S₃), version 1.1	160_54_18_18;232_63_14_18;261_64_14_16;280_63_14_14	160_54_18_18:21;232_63_14_18:14;261_64_14_16:9;280_63_14_14:20	graphs.html
+10.5281/zenodo.24653818	rediscovery	Three strongly regular graphs with parameters (243,22,1,2) found again by subgroup lifts	243_22_1_2		srg243_22.html
+10.5281/zenodo.24653995	existence	Strongly regular graphs on 306, 400, 576, 784 and 1296 vertices from multi-orbit coset fusion and Bush-type Hadamard matrices, version 1.1	306_55_4_11;400_171_74_72;576_253_112_110;784_351_158_156;1296_595_274_272	306_55_4_11:1;400_171_74_72:25;576_253_112_110:25;784_351_158_156:5;1296_595_274_272:6	graphs.html
+10.5281/zenodo.24658580	structure	Cayley conference graphs of nonsquare order have prime-power order			papers.html
+10.5281/zenodo.24658670	nonexistence	Generalized quadrangles excluded by two discriminant conditions			papers.html
