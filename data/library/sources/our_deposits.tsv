@@ -3,7 +3,8 @@
 # counts = graphs contained in the deposit (lower bounds, never classifications unless kind = uniqueness), from srg-open-cases graphs.html / papers.html.
 # page = the srg-open-cases page of the result. Extra rows of the BMV paper come from the programme ledger (grade PROVED-OURS-AUDITED with this DOI).
 # 2026-11-27 (SYNC-1127): joint deposits are listed here too, with the authors in the optional last column (empty = A. Kovaľ): 10.5281/zenodo.24480463 is joint with D. Plummer (the 442 rows stay Brouwer-only in the Library, EXCLUDE_EXTRA_V, so no row data is shown from it). A new version of a deposit gets its own line (version DOI) next to the line of the earlier version; the row list stays on the earlier line (the ledger cites that DOI).
-doi	kind	title	rows	counts	page	authors
+# 2026-12-02: optional 8th column repo = public code/data repository of the deposit (shown with the reference and as the 'Newer result' link).
+doi	kind	title	rows	counts	page	authors	repo
 10.5281/zenodo.23209705	nonexistence	There is no strongly regular graph with parameters (69,20,7,5)	69_20_7_5		srg69.html
 10.5281/zenodo.23210773	nonexistence	There is no strongly regular graph with parameters (99,42,21,15)	99_42_21_15		srg99_42.html
 10.5281/zenodo.23210908	nonexistence	There is no strongly regular graph with parameters (105,52,21,30)	105_52_21_30		srg105.html
@@ -36,3 +37,4 @@ doi	kind	title	rows	counts	page	authors
 10.5281/zenodo.24658670	nonexistence	Generalized quadrangles excluded by two discriminant conditions			papers.html
 10.5281/zenodo.24731839	nonexistence	There is no strongly regular graph with parameters (232,77,36,20)	232_77_36_20			A. Kovaľ and D. Plummer
 10.5281/zenodo.24733527	existence	Strongly regular graphs on 442 points from line pieces in two conference two-graphs (version 1.0.2, 2 Dec 2026; new version of 10.5281/zenodo.24480463)			index.html#r442	D. Plummer and A. Kovaľ
+10.5281/zenodo.24760712	existence	New strongly regular graphs of negative Latin square type NL₁₃(36)	1296_481_172_182	1296_481_172_182:38		D. Plummer and A. Kovaľ	https://github.com/dylan-plummer/nl13-36

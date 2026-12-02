@@ -769,6 +769,7 @@ def main():
                                                   text="No Cayley graph with these parameters (or with the complementary parameters) on any group of order v."))
     public_dois = {d["doi"] for d in deposits}
     ours = collections.defaultdict(list)
+    dep_update = {}   # 2026-12-02: a deposit realising a row that Brouwer's snapshot still marks "?" (e.g. NL13(36), zenodo.24760712)
     for d in deposits:
         drows = [x for x in d["rows"].split(";") if x and x != "ledger"]
         if d["rows"] == "ledger" or True:
@@ -784,6 +785,11 @@ def main():
             if x in cnt:
                 counts[pr].append(dict(n=int(cnt[x]), kind="lower", src="ours", bib="dep:" + d["doi"],
                                        note="graphs in the deposit (no classification claimed)", url="https://doi.org/" + d["doi"]))
+                if d["kind"] == "existence" and byid[x]["status"] == "?":
+                    da = (d.get("authors") or "").strip() or "A. Kovaľ"
+                    dep_update[x] = dict(status="+", key=d["doi"], repo=(d.get("repo") or "").strip() or "https://doi.org/" + d["doi"], commit="", n=int(cnt[x]),
+                                         text="realised by %s, %s, Zenodo, doi:%s (Dec. 2026), after Brouwer's snapshot used here; "
+                                              "%d pairwise non-isomorphic graphs checked exactly by the Library" % (da, d["title"], d["doi"], int(cnt[x])))
     for d, rs in ledger_rows.items():
         if d not in public_dois:
             warnings.append("ledger cites %s (not in the public deposit list) — ignored" % d)
@@ -818,6 +824,9 @@ def main():
                                         text="realised by %s, public repository %s (Nov. 2026), after Brouwer's snapshot used here; "
                                              "%d pairwise non-isomorphic graph%s checked exactly by the Library (commit %s)" % (
                                                  c["authors"], c["repo"].replace("https://", ""), int(c["n"]), "" if c["n"] == "1" else "s", c["commit"]))
+
+    for x, u in dep_update.items():
+        ext_update.setdefault(x, u)
 
     # move counts to the primary id of the pair
     pcounts = collections.defaultdict(list)
@@ -970,6 +979,9 @@ def main():
             if re.match(r"^srg_(%s)_KovalMacaj2015" % "|".join(re.escape(y) for y in ids), fn):
                 downloads[x].append(dict(label="Kovaľ–Mačaj 2015: catalogs/kovalmacaj2015/%s (%s graphs, graph6, gzip)" % (fn, format(k2015_files[fn], ",")),
                                          url="catalogs/kovalmacaj2015/" + fn, src="k2015"))
+        if x == "1296_481_172_182":
+            downloads[x].append(dict(label="Plummer–Kovaľ 2026: catalogs/nl13_36/srg_1296_481_172_182_PlummerKoval2026.g6.gz (38 graphs, graph6, gzip; "
+                                           "for srg(1296,814,514,506) take complements)", url="catalogs/nl13_36/srg_1296_481_172_182_PlummerKoval2026.g6.gz", src="ours"))
         if x in ("50_21_8_9", "49_24_11_12", "57_24_11_9"):
             downloads[x].append(dict(label="srg-database catalogs/srg_constructed_catalogs.tar.gz (graph6; samples for 49 and 57)",
                                      url="catalogs/srg_constructed_catalogs.tar.gz", src="srgdb"))
@@ -1020,7 +1032,7 @@ def main():
         dep_authors = (d.get("authors") or "").strip() or "A. Kovaľ"   # optional 7th column (joint deposits), 2026-11-27
         bib["d-" + d["doi"]] = dict(id="d-" + d["doi"], key=d["doi"], src="deposit", authors=dep_authors, title=d["title"],
                                     text="%s, %s, preprint with data, Zenodo, 2026, doi:%s." % (dep_authors, d["title"], d["doi"]),
-                                    year=2026, doi=d["doi"], arxiv="", urls=[OPEN_CASES + d["page"]] if d["page"] else [], brouwer_anchor="",
+                                    year=2026, doi=d["doi"], arxiv="", urls=([OPEN_CASES + d["page"]] if d["page"] else []) + ([d["repo"].strip()] if (d.get("repo") or "").strip() else []), brouwer_anchor="",
                                     email=False, rows=[])
     alias = {}
 
