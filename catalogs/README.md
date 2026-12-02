@@ -35,3 +35,10 @@ for line in open("new_srg_50_21_8_9.g6"):
     G = Graph(line.strip(), format="graph6")
     assert G.is_strongly_regular(parameters=True) == (21, 8, 9)   # (k, λ, μ)
 ```
+
+## Kovaľ–Mačaj 2015
+
+The folder [`kovalmacaj2015/`](kovalmacaj2015/) holds the graphs of the 2015 joint work of A. Kovaľ and M. Mačaj
+(strongly regular graphs with an automorphism of order 3, from orbit matrices of A. Kovaľ's master's thesis, lifts by
+M. Mačaj), one gzip-compressed graph6 file per parameter set; see its README. The switching-cascade catalogues above
+(Kovaľ 2026) are a separate collection: they were grown from seeds of the 2015 data in May–June 2026.

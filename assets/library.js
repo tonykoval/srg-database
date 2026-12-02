@@ -162,7 +162,7 @@
           h.push("<li><b>" + (c.kind === "complete" ? "" : "≥ ") + SRG.fmt(c.n) + "</b> " + (c.kind === "complete" ? "(complete)" : "(lower bound)") + " — " + E(c.note) +
             (c.via ? ' <span class="muted small">(given for the complement ' + E(SRG.params(c.via)) + ")</span>" : "") +
             (b ? ' · <a href="references.html#' + E(b.id) + '">' + E(shortCite(b)) + "</a>" : "") +
-            (c.url ? ' · <a href="' + E(c.url) + '">source</a>' : "") + "</li>");
+            (c.url ? ' · <a href="' + E(c.url) + '">' + (c.src === "k2015" ? "download (graph6, gzip)" : "source") + "</a>" : "") + "</li>");
         });
         h.push("</ul>");
         if (r.counts.length > 1) h.push('<p class="note">Counts from different sources are not added: their overlap is generally not known. The headline is the largest lower bound, or the complete count.</p>');

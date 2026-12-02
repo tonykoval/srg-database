@@ -18,6 +18,9 @@ Sources, in order of authority
   5. Published deposits of A. Kovaľ (data/library/sources/our_deposits.tsv) and the public-grade
      records of the programme ledger (PROVED-OURS-AUDITED with a public Zenodo DOI, PROVED-LIT)
   6. Published literature (data/library/sources/counts_literature.tsv, docs/literature/literature.tsv)
+  7. The 2015 joint work of A. Kovaľ and M. Mačaj (thesis-era data recounted with nauty;
+     data/library/sources/kovalmacaj2015_counts.tsv) and the 2026 GM-switching cascades of this repository
+     ("Kovaľ 2026 (switching cascade)", data/library/sources/srgdb_catalogs.tsv), kept as separate sources
 Everything that is not public-grade is filtered out here (see EXCLUDE_* below).
 """
 import argparse, bz2, collections, datetime, glob, gzip, html, json, math, os, re, sys
@@ -553,8 +556,25 @@ LIB_BIB = {
                  url="https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/strongly_regular_db.html"),
     "hog": dict(authors="K. Coolsaet, S. D'hondt & J. Goedgebeur", title="House of Graphs 2.0: a database of interesting graphs and more", venue="Discrete Appl. Math. 325 (2023) 97–107", year=2023,
                 doi="10.1016/j.dam.2022.10.013"),
-    "srgdb_index": dict(authors="A. Kovaľ", title="SRG Database (v ≤ 100) and GM-switching catalogues", venue="github.com/tonykoval/srg-database, catalogs/ (2026)", year=2026,
+    "srgdb_index": dict(authors="A. Kovaľ", title="Kovaľ 2026 (switching cascade): graphs constructed by cascading Godsil–McKay switching, May–June 2026",
+                        venue="github.com/tonykoval/srg-database, catalogs/ (2026)", year=2026,
                         url="https://github.com/tonykoval/srg-database"),
+    # 2026-12-02 (LIB-2015-1): the 2015 joint work of A. Kovaľ with his master's thesis supervisor M. Mačaj; the counts are
+    # recounts of the stored 2015 data (nauty labelg), see data/library/sources/kovalmacaj2015_counts.tsv.  The same
+    # order-3 counts are printed in the thesis (Table 6.6) and in the 2015 proceedings paper linked here (Table 2).
+    "kovalmacaj2015": dict(authors="A. Kovaľ & M. Mačaj",
+                           title="Regular two-graphs and SRGs with an automorphism of order 3 from orbit matrices",
+                           venue="FMFI UK, Bratislava, 2015; orbit matrices from A. Kovaľ's master's thesis (Konštruktívna enumerácia grafov, "
+                                 "supervised by M. Mačaj), lifts by M. Mačaj; graph files in catalogs/kovalmacaj2015/ of this repository; the order-3 counts are also printed in A. Kovaľ, O malých silne regulárnych grafoch s automorfizmom "
+                                 "rádu 3, Študentská vedecká konferencia FMFI UK, Bratislava, 2015, pp. 16–23 (Table 2), ISBN 978-1518759055",
+                           year=2015, url="https://compbio.fmph.uniba.sk/svk2015/svk2015-zbornik.pdf"),
+    # complete descendant / regular-graph lists of the 2,177 regular two-graphs on 50 points of the 2015 data, computed in
+    # Oct. 2026 (exact regular-set enumeration) and re-verified with nauty labelg on 2 Dec 2026
+    "kovalmacaj2015_tg": dict(authors="A. Kovaľ & M. Mačaj",
+                              title="Descendants and regular graphs in the switching classes of the 2,177 regular two-graphs on 50 points of the 2015 Kovaľ–Mačaj data",
+                              venue="two-graphs from the 2015 data (orbit matrices of A. Kovaľ's master's thesis, lifts by M. Mačaj); complete lists per two-graph "
+                                    "computed by A. Kovaľ in Oct. 2026; graph files in catalogs/kovalmacaj2015/ of this repository",
+                              year=2026, url="https://github.com/tonykoval/srg-database"),
 }
 LIB_BIB_FIXES = {}
 
@@ -770,6 +790,9 @@ def main():
     # GM-switching catalogues of this repository (public since 2026-05/09)
     for c in read_tsv(os.path.join(SRC, "srgdb_catalogs.tsv")):
         counts[c["row"]].append(dict(n=int(c["n"]), kind="lower", src="srgdb", bib="srgdb_index", note=c["note"], url=c["url"]))
+    # 2015 joint work Kovaľ–Mačaj (thesis-era data, recounted 2026-12-02; LIB-2015-1)
+    for c in read_tsv(os.path.join(SRC, "kovalmacaj2015_counts.tsv")):
+        counts[c["row"]].append(dict(n=int(c["n"]), kind="lower", src="k2015", bib=c.get("bib") or "kovalmacaj2015", note=c["note"], url=c["url"]))
     # literature counts (curated, every line with a DOI/URL)
     for c in read_tsv(os.path.join(SRC, "counts_literature.tsv")):
         if not (c.get("doi") or c.get("url") or c.get("arxiv")):
@@ -914,6 +937,8 @@ def main():
     oc_data = os.path.join(a.open_cases, "data")
     oc_files = sorted(os.listdir(oc_data)) if os.path.isdir(oc_data) else []
     downloads = collections.defaultdict(list)
+    # 2015 Kovaľ–Mačaj graph files (catalogs/kovalmacaj2015/FILES.tsv: file, graphs)
+    k2015_files = collections.OrderedDict((c["file"], int(c["graphs"])) for c in read_tsv(os.path.join(HERE, "catalogs", "kovalmacaj2015", "FILES.tsv")))
     for r in rows:
         if not r["primary"]:
             continue
@@ -941,6 +966,10 @@ def main():
                 lab = "D. Plummer: %s (graph6 files in the author's repository; linked, not copied)" % c["repo"].replace("https://", "")
                 if not any(d["url"] == c["repo"] for d in downloads[x]):
                     downloads[x].append(dict(label=lab, url=c["repo"], src="external"))
+        for fn in k2015_files:
+            if re.match(r"^srg_(%s)_KovalMacaj2015" % "|".join(re.escape(y) for y in ids), fn):
+                downloads[x].append(dict(label="Kovaľ–Mačaj 2015: catalogs/kovalmacaj2015/%s (%s graphs, graph6, gzip)" % (fn, format(k2015_files[fn], ",")),
+                                         url="catalogs/kovalmacaj2015/" + fn, src="k2015"))
         if x in ("50_21_8_9", "49_24_11_12", "57_24_11_9"):
             downloads[x].append(dict(label="srg-database catalogs/srg_constructed_catalogs.tar.gz (graph6; samples for 49 and 57)",
                                      url="catalogs/srg_constructed_catalogs.tar.gz", src="srgdb"))

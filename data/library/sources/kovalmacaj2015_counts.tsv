@@ -1,0 +1,19 @@
+# 2015 joint work of A. Kovaľ and M. Mačaj (FMFI UK, Bratislava; orbit matrices from A. Kovaľ's master's thesis
+# "Konštruktívna enumerácia grafov" (2015, supervisor M. Mačaj), lifts to adjacency matrices by M. Mačaj).
+# Provenance: orbit matrices for an automorphism of order 3 computed by A. Kovaľ for his master's thesis (FMFI UK 2015,
+# supervisor M. Mačaj; Tables 6.4/6.6), lifted to adjacency matrices by M. Mačaj; same counts in K15 Table 2 (url column = direct graph6 download).
+# Counts = isomorphism classes recounted on 2 Dec 2026 from the stored 2015 data (nauty labelg; every graph checked
+# exactly as an SRG); they agree with the thesis (Tables 6.4 and 6.6) and with A. Kovaľ, Študentská vedecká konferencia
+# FMFI UK 2015, pp. 16-23, Table 2. Graph files: catalogs/kovalmacaj2015/ (graph6, gzip, SHA256SUMS).
+row	n	note	url	bib
+37_18_8_9	37	all 37 graphs with an automorphism of order 3 (complete classification of that subclass, 2015); 6 of them are outside Spence's 6,760 descendants	catalogs/kovalmacaj2015/srg_37_18_8_9_KovalMacaj2015.g6.gz
+41_20_9_10	264	all 264 graphs with an automorphism of order 3 (complete classification of that subclass, 2015)	catalogs/kovalmacaj2015/srg_41_20_9_10_KovalMacaj2015.g6.gz
+45_22_10_11	11536	all 11,536 graphs with an automorphism of order 3 (complete classification of that subclass, 2015)	catalogs/kovalmacaj2015/srg_45_22_10_11_KovalMacaj2015.g6.gz
+49_18_7_6	243	all 243 graphs with an automorphism of order 3 (complete classification of that subclass, 2015)	catalogs/kovalmacaj2015/srg_49_18_7_6_KovalMacaj2015.g6.gz
+49_24_11_12	5097	4,295 graphs with an automorphism of order 3 (complete classification of that subclass, 2015) and 802 further graphs, all with trivial automorphism group, from a list of lifts by M. Mačaj dated January 2015 (5,097 in all)	catalogs/kovalmacaj2015/srg_49_24_11_12_KovalMacaj2015.g6.gz
+50_21_8_9	4353	all 4,353 graphs with an automorphism of order 3 (complete classification of that subclass, 2015)	catalogs/kovalmacaj2015/srg_50_21_8_9_KovalMacaj2015.g6.gz
+53_26_12_13	4438	all 4,438 graphs with an automorphism of order 3 (complete classification of that subclass, 2015)	catalogs/kovalmacaj2015/srg_53_26_12_13_KovalMacaj2015.g6.gz
+57_24_11_9	672	672 graphs with an automorphism of order 3 fixing 6 or 9 vertices, from A. Kovaľ's master's thesis (FMFI UK 2015, §6.4; f = 6 and 9 only, not a complete classification of that subclass)	catalogs/kovalmacaj2015/srg_57_24_11_9_KovalMacaj2015.g6.gz
+49_24_11_12	64209	all descendants of the 2,177 regular two-graphs on 50 points spanned by the 2015 graphs (complete list per two-graph, computed Oct. 2026; contains the 5,097 graphs of 2015)	catalogs/kovalmacaj2015/srg_49_24_11_12_KovalMacaj2015_twograph_completion.g6.gz	kovalmacaj2015_tg
+50_21_8_9	14760	all srg(50,21,8,9) in the switching classes of the same 2,177 two-graphs (complete list per two-graph, computed Oct. 2026; contains the 4,353 graphs of 2015)	catalogs/kovalmacaj2015/srg_50_21_8_9_KovalMacaj2015_twograph_completion.g6.gz	kovalmacaj2015_tg
+50_28_15_16	13838	all srg(50,28,15,16) in the switching classes of the same 2,177 two-graphs (complete list per two-graph, computed Oct. 2026)	catalogs/kovalmacaj2015/srg_50_28_15_16_KovalMacaj2015_twograph_completion.g6.gz	kovalmacaj2015_tg
