@@ -34,3 +34,5 @@ doi	kind	title	rows	counts	page	authors
 10.5281/zenodo.24653995	existence	Strongly regular graphs on 306, 400, 576, 784 and 1296 vertices from multi-orbit coset fusion and Bush-type Hadamard matrices, version 1.1	306_55_4_11;400_171_74_72;576_253_112_110;784_351_158_156;1296_595_274_272	306_55_4_11:1;400_171_74_72:25;576_253_112_110:25;784_351_158_156:5;1296_595_274_272:6	graphs.html
 10.5281/zenodo.24658580	structure	Cayley conference graphs of nonsquare order have prime-power order			papers.html
 10.5281/zenodo.24658670	nonexistence	Generalized quadrangles excluded by two discriminant conditions			papers.html
+10.5281/zenodo.24731839	nonexistence	There is no strongly regular graph with parameters (232,77,36,20)	232_77_36_20			A. Kovaľ and D. Plummer
+10.5281/zenodo.24733527	existence	Strongly regular graphs on 442 points from line pieces in two conference two-graphs (version 1.0.2, 2 Dec 2026; new version of 10.5281/zenodo.24480463)			index.html#r442	D. Plummer and A. Kovaľ

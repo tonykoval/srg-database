@@ -36,7 +36,7 @@ def P(path):
 
 
 DEFAULTS = dict(
-    brouwer=r"D:\srg-library\external\brouwer\2026-11-25",
+    brouwer=r"D:\srg-library\external\brouwer\2026-12-02",
     brouwer_old=r"C:\Users\akova\IdeaProjects\orbit-gen\out\brouwer_check_1013",
     spence=r"D:\srg-library\external\spence",
     ihringer=r"D:\srg-library\external\ihringer\srgs.php.html",
@@ -57,7 +57,7 @@ IHRINGER_PAGE = "https://math.ihringer.org/srgs.php"
 
 # ---------------------------------------------------------------- exclusion rules
 # Rows for which the Library shows Brouwer's public status/comment and computed spectra ONLY.
-EXCLUDE_EXTRA_ROWS = {"232_77_36_20"}   # + complements, see below  (300_117_60_36 released 2026-11-08: deposited, zenodo.24056552)
+EXCLUDE_EXTRA_ROWS = set()   # + complements, see below  (300_117_60_36 released 2026-11-08: deposited, zenodo.24056552; 232_77_36_20 released 2026-12-02: published joint deposit zenodo.24731839)
 EXCLUDE_EXTRA_V = {442}                                    # all 442 rows: Brouwer only
 PUBLIC_DEPOSIT_PREFIX = "10.5281/zenodo."
 LIT_ID_DROP = re.compile(r"^(other:|cite:|routine:|sweep:|brouwer-|spence-web|local:|email)", re.I)
@@ -71,6 +71,15 @@ LIT_WHITELIST = {
     "arXiv:2306.08369": ("A. L. Gavrilyuk & V. V. Kabanov", "Strongly regular graphs decomposable into a divisible design graph and a Hoffman coclique", "arXiv:2306.08369 (2023)", 2023),
     "doi:10.1007/s10623-024-01563-y": ("A. L. Gavrilyuk & V. V. Kabanov", "Strongly regular graphs decomposable into a divisible design graph and a Delsarte clique", "Des. Codes Cryptogr. (2025)", 2025),
     "zenodo:22682072": ("D. Obata", "srg-eigenlattice-obstruction: v0.1.1 — 37 parameter sets ruled out", "software record, Zenodo (Sep. 2026)", 2026),
+    # 2026-12-02 (SYNC-1202b): public records of other authors, metadata read from the Zenodo API / arXiv on 2 Dec 2026,
+    # every DOI resolved; cited and linked, their data are not rehosted
+    "zenodo:24735227": ("D. Plummer", "Strongly regular graphs and nonabelian partial difference sets with parameters (768,312,136,120)", "preprint, Zenodo, doi:10.5281/zenodo.24735227 (Dec. 2026)", 2026),
+    "zenodo:24734557": ("D. Plummer", "Strongly regular graphs on 1296 vertices for every Latin square parameter set", "preprint, Zenodo, doi:10.5281/zenodo.24734557 (Dec. 2026)", 2026),
+    "zenodo:24734542": ("D. Plummer", "Strongly regular graphs with parameters (405,96,18,24) from lines and pencils of PG(3,q)", "preprint, Zenodo, doi:10.5281/zenodo.24734542 (Dec. 2026)", 2026),
+    "zenodo:24734563": ("D. Plummer", "Strongly regular graphs meeting the bound n ≤ f(f+1)/2", "preprint, Zenodo, doi:10.5281/zenodo.24734563 (Dec. 2026)", 2026),
+    "zenodo:24747905": ("D. Plummer", "Characteristic vectors and strongly regular graphs at Krein equality", "preprint, Zenodo, doi:10.5281/zenodo.24747905 (Dec. 2026)", 2026),
+    "zenodo:24747946": ("D. Plummer", "Strongly regular graphs with parameters (1029,500,235,250), (1030,490,225,240) and (1030,525,260,275)", "preprint, Zenodo, doi:10.5281/zenodo.24747946 (Dec. 2026)", 2026),
+    "arXiv:2611.39547": ("M. P. Golubyatnikov", "Strongly regular graphs on 1296 vertices and two infinite families", "arXiv:2611.39547 (Nov. 2026); data: github.com/GolubyatnikovMikhail/srg1296", 2026),
 }
 LIT_RELATIONS = {"settles-open-row", "pre-empts-us", "cites-us", "related-method", "background",
                  "cited-by-us", "audited-by-us", "duplicate-of-ours"}
@@ -544,7 +553,7 @@ LIB_BIB = {
                  url="https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/strongly_regular_db.html"),
     "hog": dict(authors="K. Coolsaet, S. D'hondt & J. Goedgebeur", title="House of Graphs 2.0: a database of interesting graphs and more", venue="Discrete Appl. Math. 325 (2023) 97–107", year=2023,
                 doi="10.1016/j.dam.2022.10.013"),
-    "srgdb_index": dict(authors="A. Kovaľ", title="SRG Database (v ≤ 100) and GM-switching catalogues", venue="github.com/tonykoval/srg-database, v100.html and catalogs/ (2026)", year=2026,
+    "srgdb_index": dict(authors="A. Kovaľ", title="SRG Database (v ≤ 100) and GM-switching catalogues", venue="github.com/tonykoval/srg-database, catalogs/ (2026)", year=2026,
                         url="https://github.com/tonykoval/srg-database"),
 }
 LIB_BIB_FIXES = {}

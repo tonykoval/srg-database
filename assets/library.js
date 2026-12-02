@@ -57,9 +57,7 @@
     ["stats", "stats.html", "Statistics"],
     ["references", "references.html", "References"],
     ["downloads", "downloads.html", "Downloads"],
-    ["about", "about.html", "About"],
-    ["v100", "v100.html", "v ≤ 100 (2026-05)"],
-    ["z3", "z3.html", "Order-3 automorphisms"]
+    ["about", "about.html", "About"]
   ];
   SRG.header = function () {
     var h = document.querySelector("header.top");

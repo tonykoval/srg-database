@@ -4,7 +4,7 @@ Local only; nothing pushed or published. Open `library.html` directly in a brows
 
 ## What was built
 
-New static pages beside the existing `index.html` (v ≤ 100) and `z3.html`, which are unchanged:
+New static pages beside the then existing `index.html` (v ≤ 100) and `z3.html`, which were unchanged (both v ≤ 100 pages and the order-3 page were removed from the site on 2 Dec 2026):
 
 | page | content |
 |---|---|
